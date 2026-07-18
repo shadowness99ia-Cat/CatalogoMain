@@ -3,32 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Web</title>
+    <title>Catálogo Web</title>
     <style>
+        /* Diseño Minimalista Moderno - Neumorfismo */
         body {
+            background: linear-gradient(135deg, #e0e5ec, #f2f5f9);
+            min-height: 100vh;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #4d5b6b;
+            padding: 40px 20px;
+        }
+        
+        .contenedor-principal {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta principal del negocio */
+        .tarjeta-negocio {
             background-color: #e0e5ec;
+            border-radius: 30px;
+            box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
+                       -12px -12px 24px rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .marco-foto-perfil {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background-color: #e0e5ec;
+            box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6), 
+                        inset -6px -6px 12px rgba(255, 255, 255, 0.7);
+            padding: 6px;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: system-ui, -apple-system, sans-serif;
         }
-        .tarjeta-relieve {
+
+        .marco-foto-perfil img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: none; /* Oculto hasta que cargue */
+        }
+
+        h1 { margin: 0; color: #313d4b; font-size: 2rem; }
+        
+        /* Estilos para las Categorías */
+        .categoria-titulo {
+            font-size: 1.5rem;
+            color: #5a6b7c;
+            margin: 40px 0 20px 10px;
+            font-weight: 600;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        /* Marcos neumórficos para las fotos del catálogo */
+        .tarjeta-foto {
             background-color: #e0e5ec;
             border-radius: 20px;
-            box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6), 
-                       -9px -9px 16px rgba(255, 255, 255, 0.5);
-            padding: 40px;
-            text-align: center;
-            color: #4d5b6b;
+            box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), 
+                       -8px -8px 16px rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tarjeta-foto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
-    <div class="tarjeta-relieve">
-        <h1>¡Próximamente!</h1>
-        <p>El portafolio de este negocio se está configurando.</p>
+    <div class="contenedor-principal">
+        <!-- Perfil del Negocio -->
+        <div class="tarjeta-negocio">
+            <div class="marco-foto-perfil">
+                <img id="logo-negocio" src="" alt="Logo">
+            </div>
+            <h1 id="nombre-negocio">Cargando catálogo...</h1>
+        </div>
+
+        <!-- Contenedor donde se inyectarán las categorías automáticamente -->
+        <div id="contenedor-categorias"></div>
     </div>
+
+    <script>
+        // --- CONFIGURACIÓN DE SUPABASE ---
+        const SUPABASE_URL = 'https://phgwquqwfkcrpzwimhdg.supabase.co';
+        const SUPABASE_ANON_KEY = 'PEGA_AQUI_TU_ANON_PUBLIC_KEY'; // ¡No olvides actualizar esto!
+
+        // Extraer el slug de la URL
+        const pathSegments = window.location.pathname.split('/').filter(p => p.length > 0);
+        const slug = pathSegments[pathSegments.length - 1] || '';
+
+        if(slug) {
+            // Nota la magia al final de la URL: select=*,Categorias(*)
+            // Esto trae el negocio y todas sus categorías asociadas de un solo golpe
+            fetch(`${SUPABASE_URL}/rest/v1/CatalogoNegocios?slug=eq.${slug}&select=*,Categorias(*)`, {
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data && data.length > 0) {
+                    const negocio = data[0];
+                    
+                    // 1. Pintar datos del negocio principal
+                    document.getElementById('nombre-negocio').innerText = negocio.nombre_negocio;
+                    if(negocio.imagen_url) {
+                        const logo = document.getElementById('logo-negocio');
+                        logo.src = negocio.imagen_url;
+                        logo.style.display = 'block';
+                    }
+
+                    // 2. Pintar las Categorías y sus Fotos
+                    const contenedorCategorias = document.getElementById('contenedor-categorias');
+                    
+                    // Verificamos si tiene categorías creadas
+                    if(negocio.Categorias && negocio.Categorias.length > 0) {
+                        negocio.Categorias.forEach(categoria => {
+                            // Crear el título de la categoría
+                            const tituloCat = document.createElement('div');
+                            tituloCat.className = 'categoria-titulo';
+                            tituloCat.innerText = categoria.nombre_categoria;
+                            contenedorCategorias.appendChild(tituloCat);
+
+                            // Crear el grid para las fotos
+                            const grid = document.createElement('div');
+                            grid.className = 'galeria-grid';
+
+                            // Recorrer el arreglo de imagenes_urls
+                            if(categoria.imagenes_urls && categoria.imagenes_urls.length > 0) {
+                                categoria.imagenes_urls.forEach(urlFoto => {
+                                    const tarjeta = document.createElement('div');
+                                    tarjeta.className = 'tarjeta-foto';
+                                    
+                                    const img = document.createElement('img');
+                                    img.src = urlFoto;
+                                    img.loading = "lazy"; // Optimización para que carguen rápido
+                                    
+                                    tarjeta.appendChild(img);
+                                    grid.appendChild(tarjeta);
+                                });
+                            } else {
+                                grid.innerHTML = '<p style="padding:10px; opacity:0.6;">Sin imágenes aún</p>';
+                            }
+
+                            contenedorCategorias.appendChild(grid);
+                        });
+                    } else {
+                        contenedorCategorias.innerHTML = '<p style="text-align:center; margin-top:40px;">Este catálogo aún no tiene categorías.</p>';
+                    }
+                } else {
+                    document.getElementById('nombre-negocio').innerText = "Catálogo no encontrado";
+                }
+            })
+            .catch(err => console.error("Error:", err));
+        } else {
+            document.getElementById('nombre-negocio').innerText = "Bienvenido al Sistema";
+        }
+    </script>
 </body>
 </html>
