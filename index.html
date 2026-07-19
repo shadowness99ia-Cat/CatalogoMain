@@ -3,117 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo Web</title>
+    <title>Catálogo Oficial</title>
     <style>
-        /* Diseño Minimalista Moderno - Neumorfismo */
+        /* Paleta de colores Neumórfica exacta a la imagen */
+        :root {
+            --bg-color: #e6e9ef;
+            --shadow-light: #ffffff;
+            --shadow-dark: #c4c9d4;
+            --text-main: #4a515c;
+            --text-muted: #828a99;
+        }
+
         body {
-            background: linear-gradient(135deg, #e0e5ec, #f2f5f9);
-            min-height: 100vh;
+            background-color: var(--bg-color);
             margin: 0;
             font-family: system-ui, -apple-system, sans-serif;
-            color: #4d5b6b;
-            padding: 40px 20px;
-        }
-        
-        .contenedor-principal {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Tarjeta principal del negocio */
-        .tarjeta-negocio {
-            background-color: #e0e5ec;
-            border-radius: 30px;
-            box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
-                       -12px -12px 24px rgba(255, 255, 255, 0.8);
+            color: var(--text-main);
             padding: 40px;
-            text-align: center;
-            margin-bottom: 50px;
+            box-sizing: border-box;
+            min-height: 100vh;
         }
 
-        .marco-foto-perfil {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 20px auto;
-            border-radius: 50%;
-            background-color: #e0e5ec;
-            box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6), 
-                        inset -6px -6px 12px rgba(255, 255, 255, 0.7);
-            padding: 6px;
+        /* --- ENCABEZADO Y LOGO --- */
+        header {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 30px;
         }
 
-        .marco-foto-perfil img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: none; /* Oculto hasta que cargue */
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
-        h1 { margin: 0; color: #313d4b; font-size: 2rem; }
-        
-        /* Estilos para las Categorías */
-        .categoria-titulo {
-            font-size: 1.5rem;
-            color: #5a6b7c;
-            margin: 40px 0 20px 10px;
+        .contenedor-logo img {
+            max-height: 180px; /* Logotipo mucho más grande */
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply; /* Elimina fondos blancos del logo */
+            display: none;
+        }
+
+        .contenedor-logo h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* --- NAVEGACIÓN (Píldoras) --- */
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .neu-pill {
+            background-color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
             font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 6px 6px 12px var(--shadow-dark), 
+                       -6px -6px 12px var(--shadow-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
         }
 
+        .neu-pill:hover {
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), 
+                        inset -4px -4px 8px var(--shadow-light);
+            color: var(--text-main);
+        }
+
+        /* --- SECCIÓN HERO --- */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin: 0 0 10px 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 300;
+        }
+
+        /* --- GRID DE IMÁGENES GIGANTES --- */
         .galeria-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
         }
 
-        /* Marcos neumórficos para las fotos del catálogo */
-        .tarjeta-foto {
-            background-color: #e0e5ec;
-            border-radius: 20px;
-            box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), 
-                       -8px -8px 16px rgba(255, 255, 255, 0.8);
-            padding: 12px;
+        .neu-card {
+            background-color: var(--bg-color);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 12px 12px 24px var(--shadow-dark), 
+                       -12px -12px 24px var(--shadow-light);
             display: flex;
             flex-direction: column;
         }
 
-        .tarjeta-foto img {
+        .neu-card-img-container {
             width: 100%;
-            height: 200px;
+            height: 350px; /* Imágenes mucho más grandes */
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            /* Relieve interior simulando que la foto está incrustada */
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1), 
+                        inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+
+        .neu-card-img-container img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border-radius: 12px;
+            transition: transform 0.5s ease;
+        }
+
+        .neu-card-img-container img:hover {
+            transform: scale(1.03);
+        }
+
+        .neu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .neu-card-title {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin: 0;
+        }
+
+        .neu-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background-color: #a4b4cb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
         }
     </style>
 </head>
 <body>
-    <div class="contenedor-principal">
-        <!-- Perfil del Negocio -->
-        <div class="tarjeta-negocio">
-            <div class="marco-foto-perfil">
-                <img id="logo-negocio" src="" alt="Logo">
-            </div>
-            <h1 id="nombre-negocio">Cargando catálogo...</h1>
-        </div>
 
-        <!-- Contenedor donde se inyectarán las categorías automáticamente -->
-        <div id="contenedor-categorias"></div>
+    <header>
+        <div class="contenedor-logo">
+            <img id="logo-negocio" src="" alt="Logotipo">
+            <h1 id="nombre-negocio">Cargando...</h1>
+        </div>
+        <nav id="navegacion-categorias">
+            <!-- Las píldoras de categorías se inyectarán aquí -->
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2 id="hero-title">Descubre tu Espacio Ideal</h2>
+        <p id="hero-subtitle">Catálogo de Trabajos Personalizados</p>
+    </div>
+
+    <!-- Contenedor maestro de la galería -->
+    <div id="contenedor-galeria" class="galeria-grid">
+        <!-- Las tarjetas se inyectarán aquí -->
     </div>
 
     <script>
         // --- CONFIGURACIÓN DE SUPABASE ---
         const SUPABASE_URL = 'https://phgwquqwfkcrpzwimhdg.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBoZ3dxdXF3ZmtjcnB6d2ltaGRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5ODg2MDQsImV4cCI6MjA5OTU2NDYwNH0.KHO5OTK_7b1MNaOA_ArE0uNp61bLr9d2APv314urZJA'; // ¡No olvides actualizar esto!
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBoZ3dxdXF3ZmtjcnB6d2ltaGRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5ODg2MDQsImV4cCI6MjA5OTU2NDYwNH0.KHO5OTK_7b1MNaOA_ArE0uNp61bLr9d2APv314urZJA'; 
 
-        // Extraer el slug de la URL
         const pathSegments = window.location.pathname.split('/').filter(p => p.length > 0);
         const slug = pathSegments[pathSegments.length - 1] || '';
 
         if(slug) {
-            // Nota la magia al final de la URL: select=*,Categorias(*)
-            // Esto trae el negocio y todas sus categorías asociadas de un solo golpe
             fetch(`${SUPABASE_URL}/rest/v1/CatalogoNegocios?slug=eq.${slug}&select=*,Categorias(*)`, {
                 headers: {
                     'apikey': SUPABASE_ANON_KEY,
@@ -125,59 +211,71 @@
                 if(data && data.length > 0) {
                     const negocio = data[0];
                     
-                    // 1. Pintar datos del negocio principal
+                    // 1. Configurar Logo y Título
                     document.getElementById('nombre-negocio').innerText = negocio.nombre_negocio;
+                    document.getElementById('hero-title').innerText = negocio.nombre_negocio;
+                    
                     if(negocio.imagen_url) {
                         const logo = document.getElementById('logo-negocio');
                         logo.src = negocio.imagen_url;
                         logo.style.display = 'block';
+                        document.getElementById('nombre-negocio').style.display = 'none'; // Ocultar texto si hay logo
                     }
 
-                    // 2. Pintar las Categorías y sus Fotos
-                    const contenedorCategorias = document.getElementById('contenedor-categorias');
+                    // 2. Configurar Categorías (Menú y Galería)
+                    const navContainer = document.getElementById('navegacion-categorias');
+                    const galeriaContainer = document.getElementById('contenedor-galeria');
                     
-                    // Verificamos si tiene categorías creadas
                     if(negocio.Categorias && negocio.Categorias.length > 0) {
                         negocio.Categorias.forEach(categoria => {
-                            // Crear el título de la categoría
-                            const tituloCat = document.createElement('div');
-                            tituloCat.className = 'categoria-titulo';
-                            tituloCat.innerText = categoria.nombre_categoria;
-                            contenedorCategorias.appendChild(tituloCat);
+                            // Crear botón tipo píldora en el menú superior
+                            const navPill = document.createElement('div');
+                            navPill.className = 'neu-pill';
+                            navPill.innerText = categoria.nombre_categoria;
+                            navContainer.appendChild(navPill);
 
-                            // Crear el grid para las fotos
-                            const grid = document.createElement('div');
-                            grid.className = 'galeria-grid';
-
-                            // Recorrer el arreglo de imagenes_urls
+                            // Pintar las imágenes de esta categoría en tarjetas grandes
                             if(categoria.imagenes_urls && categoria.imagenes_urls.length > 0) {
                                 categoria.imagenes_urls.forEach(urlFoto => {
+                                    // Tarjeta exterior
                                     const tarjeta = document.createElement('div');
-                                    tarjeta.className = 'tarjeta-foto';
+                                    tarjeta.className = 'neu-card';
                                     
+                                    // Contenedor de la imagen (Efecto hundido)
+                                    const imgContainer = document.createElement('div');
+                                    imgContainer.className = 'neu-card-img-container';
                                     const img = document.createElement('img');
                                     img.src = urlFoto;
-                                    img.loading = "lazy"; // Optimización para que carguen rápido
+                                    img.loading = "lazy";
+                                    imgContainer.appendChild(img);
                                     
-                                    tarjeta.appendChild(img);
-                                    grid.appendChild(tarjeta);
-                                });
-                            } else {
-                                grid.innerHTML = '<p style="padding:10px; opacity:0.6;">Sin imágenes aún</p>';
-                            }
+                                    // Footer de la tarjeta (Título y check)
+                                    const footer = document.createElement('div');
+                                    footer.className = 'neu-card-footer';
+                                    const title = document.createElement('h3');
+                                    title.className = 'neu-card-title';
+                                    title.innerText = categoria.nombre_categoria; // Usamos el nombre de la categoría
+                                    
+                                    const check = document.createElement('div');
+                                    check.className = 'neu-checkbox';
+                                    check.innerHTML = '✓';
 
-                            contenedorCategorias.appendChild(grid);
+                                    footer.appendChild(title);
+                                    footer.appendChild(check);
+
+                                    tarjeta.appendChild(imgContainer);
+                                    tarjeta.appendChild(footer);
+                                    
+                                    galeriaContainer.appendChild(tarjeta);
+                                });
+                            }
                         });
                     } else {
-                        contenedorCategorias.innerHTML = '<p style="text-align:center; margin-top:40px;">Este catálogo aún no tiene categorías.</p>';
+                        galeriaContainer.innerHTML = '<p style="grid-column: 1 / -1; text-align:center;">Este catálogo aún no tiene imágenes.</p>';
                     }
-                } else {
-                    document.getElementById('nombre-negocio').innerText = "Catálogo no encontrado";
                 }
             })
             .catch(err => console.error("Error:", err));
-        } else {
-            document.getElementById('nombre-negocio').innerText = "Bienvenido al Sistema";
         }
     </script>
 </body>
